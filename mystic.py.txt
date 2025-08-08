@@ -1,0 +1,77 @@
+import random
+
+def get_intro(genre, name):
+    if genre == "fantasy":
+        return f"🌟 In a mystical kingdom far beyond time, a brave soul named {name} sets out on a magical quest..."
+    elif genre == "horror":
+        return f"🌑 On a stormy night in a forgotten town, a lone figure named {name} walks into a nightmare..."
+    else:
+        return "Genre not supported."
+
+def get_choices(genre):
+    if genre == "fantasy":
+        return [
+            "Enter the enchanted forest",
+            "Speak to the wise old wizard",
+            "Search for the hidden treasure",
+            "Ride a dragon across the skies"
+        ]
+    elif genre == "horror":
+        return [
+            "Explore the abandoned asylum",
+            "Read the ancient cursed book",
+            "Enter the dark forest",
+            "Hide in the basement from the shadowy figure"
+        ]
+    return []
+
+def continue_story(genre, name, choice):
+    fantasy_responses = [
+        f"{name} discovers a glowing sword that hums with ancient power.",
+        f"A hidden door opens to reveal a magical portal to another realm.",
+        f"{name} befriends a mysterious creature who offers help.",
+        f"A shadowy figure warns of a dark force rising in the East."
+    ]
+    horror_responses = [
+        f"{name} hears whispers from the walls and sees a shadow move.",
+        f"A cold hand touches {name}'s shoulder in the dark.",
+        f"{name} finds an old diary filled with terrifying secrets.",
+        f"A loud bang echoes, and the lights go out suddenly."
+    ]
+    
+    if genre == "fantasy":
+        return random.choice(fantasy_responses)
+    elif genre == "horror":
+        return random.choice(horror_responses)
+    else:
+        return "The story fades into silence..."
+
+def play_story():
+    print("🎬 Welcome to the AI Story Generator!")
+    genre = input("Choose a genre (fantasy or horror): ").lower()
+    if genre not in ["fantasy", "horror"]:
+        print("Sorry, only 'fantasy' and 'horror' are supported.")
+        return
+
+    name = input("Enter your character's name: ")
+    print("\n✨ Story Begins:\n")
+    print(get_intro(genre, name))
+    
+    for _ in range(3):
+        print("\nChoose your next action:")
+        choices = get_choices(genre)
+        for i, option in enumerate(choices, start=1):
+            print(f"{i}. {option}")
+        try:
+            choice = int(input("Enter the number of your choice: "))
+            if 1 <= choice <= len(choices):
+                selected = choices[choice - 1]
+                print(f"\n🧭 You chose to: {selected}")
+                print("📖", continue_story(genre, name, selected))
+            else:
+                print("Invalid choice. Skipping this turn.")
+        except ValueError:
+            print("Invalid input. Skipping this turn.")
+
+    print("\n🎉 The story ends here... for now!")
+play_story()
